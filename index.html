@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="UTF-8">
+  <title>Aech</title>
+  <link rel="stylesheet" href="./style.css">
+
+</head>
+<body>
+<!-- partial:index.partial.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600&display=swap" rel="stylesheet">
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Confetti Trigger -->
+<button id="startConfetti">Celebrate 🎉</button>
+
+  <title>Happy Birthday My Love</title>
+  <style>
+  
+    body {
+      font-family:'Nunito';
+      margin: 0;
+      padding: 0;
+      background: #fff7f0;
+      color: #333;
+    }
+    header {
+      text-align: center;
+      padding: 50px 20px;
+      background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+      color: white;
+    }
+    header h1 {
+      font-size: 2.5em;
+      animation: fadeIn 2s ease-in-out;
+    }
+    header p {
+      font-size: 1.2em;
+      margin-top: 10px;
+    }
+    section {
+      max-width: 800px;
+      margin: auto;
+      padding: 40px 20px;
+    }
+    .gallery img {
+      width: 100%;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    .timeline {
+      border-left: 3px solid #ee9ca7;
+      padding-left: 20px;
+    }
+    .timeline div {
+      margin-bottom: 20px;
+    }
+    .heart {
+      display: inline-block;
+      background: #ff6b81;
+      color: white;
+      padding: 10px 15px;
+      border-radius: 50px;
+      margin: 5px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .heart:hover {
+      background: #ff4d6d;
+    }
+    .hidden-message {
+      display: none;
+      margin-top: 10px;
+      font-style: italic;
+      color: #555;
+    }
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 0.9em;
+      color: #777;
+    }
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(-20px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+  </style>
+  <script>
+    function showMessage(id) {
+      const msg = document.getElementById(id);
+      msg.style.display = msg.style.display === 'block' ? 'none' : 'block';
+    }
+  </script>
+</head>
+<body>
+  <header>
+    <h1>Happy Birthday, My Love</h1>
+    <p>From the girl who loves you more than you know ❤️</p>
+  </header>
+<section class="messages-section">
+  <h2 class="messages-title">Messages for You</h2>
+  <div class="messages-container">
+    <div class="message-card tilt-left float">I Love having you in my life and I wish to experience every phase of my life with you. </div>
+    <div class="message-card tilt-right float">You are my home, my favourite person and an absolute cutieeee ❤️</div>
+    <div class="message-card tilt-left float">A Very Happy Birthdayyyy to you, I hope you achieve everything you work so hard for.</div>
+    <div class="message-card tilt-right float">I miss you the mosttt, everyday and everytime i see the road where i first saw you.</div>
+    <div class="message-card tilt-left float">I still remember the day i first saw you and i can't wait to see you again.</div>
+  </div>
+<div class="rating-meter">
+    <h2>If I were to rate you!</h2>
+    <input type="range" min="0" max="100" value="0" class="love-slider">
+    <div class="emoji-container">
+        <span class="emoji"></span>
+    </div>
+    <div class="broken-message">Oh no... you broke the meter! ❤️</div>
+</div>
+ <div class="mini-game">
+    <h2>Catch the Hearts!</h2>
+    <p>Score: <span id="score">0</span></p>
+    <div class="game-area"></div>
+    <div class="final-message">
+        <p>You won! but you already won my heart a long time ago!! ❤️</p>
+    </div>
+</div>
+<section id="compliment-section" style="font-family: 'Nunito';text-align:center; margin-top:20px;">
+  <h2>Each tap is a new compliment!</h2>
+  <button onclick="generateCompliment()" style="font-family: 'Nunito';padding:10px 20px; font-size:16px; cursor:pointer; border:none; background-color:#ffb6c1; border-radius:8px;">
+    TAP HERE
+  </button>
+  <p id="compliment" style="margin-top:15px; font-size:18px; color:#555;"></p>
+</section>
+
+  <section>
+    <h2>A Little Letter for You</h2>
+    <p>Hii Cutie, I hope you have a very special day. If I was there, i would do my best to make it so much more special for you, because you deserve all of it. If i was there, i would start your day with probably a bouquet of roses and your favorite cake and so manyy birthday hugs and kisses. To make it even more memorable, we could just go on a little picnic in a park and do some fun activities like talking and making each other's sketch, I know we're both bad at it, but I think that's the fun part about it. 
+      
+     Also also, I want to say that I know that you work really hard and even if nobody might recognize it, just remember that I DO, I appreciate you so much and I hope you get everything you want. Just keep moving forward, I'm proud of you. I love you so much!!  Happy Birthday! 💛</p>
+  </section>
+  
+  <section id="cake-puzzle" class="puzzle-wrap">
+  <h2>Birthday Cake Puzzle 🧩</h2>
+
+  <div class="puzzle-toolbar">
+    <button id="shuffleBtn">Shuffle</button>
+    <span id="moves">Moves: 0</span>
+  </div>
+
+  <div id="board" class="board" aria-label="Cake puzzle" role="grid"></div>
+
+  <div id="solvedOverlay" class="solved-overlay" aria-hidden="true">
+    🎂 Happy 22!
+  </div>
+    <script>
+/* ======= CONFIG ======= */
+const IMAGE_URL = "https://mail.google.com/mail/u/0?ui=2&ik=a72881a3a8&attid=0.1&permmsgid=msg-a:r2149952025060997014&th=198b830e8322e3ed&view=fimg&fur=ip&permmsgid=msg-a:r2149952025060997014&sz=s0-l75-ft&attbid=ANGjdJ8vmnjkwkv1b4rFa3tOBFP1Yq6NtwiRNbvjqzSKZwXMhvRwLb8Er0oG89FEztvWNn9yXU7OJSu3FcnWTdZu5QaZwR_iS0nvn-x0Vn8OPUemCGtCdxYyDN0SEvM&disp=emb&realattid=ii_198b830dca07727aded1&zw"; 
+/* Example while testing:
+   "https://images.unsplash.com/photo-1541976076758-347942db1970?q=80&w=800&auto=format&fit=crop"
+   Replace with your cake photo (upload to CodePen Assets → paste URL).
+*/
+
+(function cakePuzzle() {
+  const board = document.getElementById("board");
+  const overlay = document.getElementById("solvedOverlay");
+  const shuffleBtn = document.getElementById("shuffleBtn");
+  const movesEl = document.getElementById("moves");
+
+  const size = 3;                 // 3x3 puzzle
+  const total = size * size;      // 9 tiles
+  let tiles = [];                 // DOM tiles
+  let order = [];                 // current order (array of indices 0..8)
+  let moves = 0;
+
+  // Create tiles
+  function init() {
+    board.innerHTML = "";
+    tiles = [];
+    order = Array.from({ length: total }, (_, i) => i);
+    order.forEach((i) => {
+      const tile = document.createElement("div");
+      tile.className = "tile";
+      tile.draggable = true;
+      tile.setAttribute("role", "gridcell");
+      tile.setAttribute("aria-grabbed", "false");
+      // background position based on the CORRECT index
+      const row = Math.floor(i / size);
+      const col = i % size;
+      const x = (col / (size - 1)) * 100;
+      const y = (row / (size - 1)) * 100;
+      tile.style.backgroundImage = `url('${IMAGE_URL}')`;
+      tile.style.backgroundPosition = `${x}% ${y}%`;
+
+      // store the correct index
+      tile.dataset.correct = i;
+      // store the current index (will get shuffled)
+      tile.dataset.current = i;
+
+      attachDnD(tile);
+      tiles.push(tile);
+      board.appendChild(tile);
+    });
+    shuffle();
+  }
+
+  // Fisher–Yates shuffle until not already solved
+  function shuffle() {
+    moves = 0;
+    movesEl.textContent = "Moves: 0";
+    overlay.classList.remove("show");
+
+    let arr = [...order];
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    // if accidentally solved, shuffle again
+    if (arr.every((v, i) => v === i)) {
+      return shuffle();
+    }
+    order = arr;
+    // apply order to DOM (reflow grid order)
+    order.forEach((originalIndex, gridIndex) => {
+      const t = tiles[originalIndex];
+      t.style.order = gridIndex;
+      t.dataset.current = gridIndex;
+    });
+  }
+
+  // Drag & Drop
+  let dragged = null;
+
+  function attachDnD(tile) {
+    tile.addEventListener("dragstart", (e) => {
+      dragged = tile;
+      tile.setAttribute("aria-grabbed", "true");
+      e.dataTransfer.effectAllowed = "move";
+    });
+    tile.addEventListener("dragend", () => {
+      dragged = null;
+      tile.setAttribute("aria-grabbed", "false");
+    });
+    tile.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      tile.classList.add("drag-over");
+    });
+    tile.addEventListener("dragleave", () => {
+      tile.classList.remove("drag-over");
+    });
+    tile.addEventListener("drop", () => {
+      tile.classList.remove("drag-over");
+      if (!dragged || dragged === tile) return;
+
+      // swap grid order
+      const a = +dragged.dataset.current;
+      const b = +tile.dataset.current;
+
+      swapOrders(a, b);
+      dragged.classList.add("swap-pop");
+      tile.classList.add("swap-pop");
+      setTimeout(() => { dragged.classList.remove("swap-pop"); tile.classList.remove("swap-pop"); }, 150);
+
+      moves++;
+      movesEl.textContent = `Moves: ${moves}`;
+      checkSolved();
+    });
+  }
+
+  function swapOrders(a, b) {
+    // swap dataset.current + CSS 'order' on the two tiles currently occupying positions a and b
+    const tileA = tiles.find(t => +t.dataset.current === a);
+    const tileB = tiles.find(t => +t.dataset.current === b);
+    if (!tileA || !tileB) return;
+
+    tileA.dataset.current = b;
+    tileB.dataset.current = a;
+    tileA.style.order = b;
+    tileB.style.order = a;
+  }
+
+  function checkSolved() {
+    const solved = tiles.every(t => +t.dataset.current === +t.dataset.correct);
+    if (solved) {
+      overlay.classList.add("show");
+      overlay.setAttribute("aria-hidden", "false");
+    }
+  }
+
+  shuffleBtn.addEventListener("click", shuffle);
+  init();
+})();
+</script>
+
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <footer>
+    Made with love by bb ❤️
+  </footer>
+</body>
+</html>
+<!-- partial -->
+  <script  src="./script.js"></script>
+
+</body>
+</html>
